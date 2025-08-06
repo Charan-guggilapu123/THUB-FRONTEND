@@ -1,0 +1,118 @@
+body{
+    display:flex;
+    justify-content: center;
+    align-items: center;
+    height:100svh;
+    perspective: 1000px;
+    background-color: black;
+}
+.cube{
+    width:200px;
+    height:200px;
+    /* border:2px solid rgb(0, 0, 0); */
+    position: relative;
+    animation-name: myanime;
+    animation-duration: 15s;
+    animation-iteration-count: infinite;
+    animation-timing-function: linear;
+    transform-style: preserve-3d;
+}
+@keyframes myanime{
+    100%{
+        transform: rotateY(360deg) rotateX(360deg);
+    }
+}
+.line1{
+    width:200px; 
+    height:200px;
+    border: 5px solid red;
+    position: absolute;
+    transform: rotateX(90deg) translateZ(33px);
+}
+.line2{
+    width:200px; 
+    height:200px;
+    border: 5px solid red;
+    position: absolute;
+    transform: rotateX(90deg) translateZ(-33px);
+}
+.line3{
+    width:200px; 
+    height:200px;
+    border: 5px solid red;
+    position: absolute;
+    transform: rotateY(90deg) translateZ(33px);
+}
+.line4{
+    width:200px; 
+    height:200px;
+    border: 5px solid red;
+    position: absolute;
+    transform: rotateY(90deg) translateZ(-33px);
+}
+.line5{
+    width:200px; 
+    height:200px;
+    border: 5px solid red;
+    position: absolute;
+    transform: rotateZ(90deg) translateZ(33px);
+}
+.line6{
+    width:200px; 
+    height:200px;
+    border: 5px solid red;
+    position: absolute;
+    transform: rotateZ(90deg) translateZ(-33px);
+}
+.cube div{
+    width:200px; 
+    height:200px;
+    border: 2px solid rgb(255, 255, 255);
+    position: absolute;
+    transform-style: preserve-3d;
+    perspective: 1000px;
+
+} 
+.left{
+    background-color: rgba(255, 255, 255, 0.468);
+    transform: rotateY(90deg) translateZ(100px);
+}
+.right{
+    /* background-color: antiquewhite; */
+    background-color: rgba(244, 38, 148, 0.468);
+    transform: rotateY(90deg) translateZ(-100px);
+}
+.top{
+    /* background-color:cadetblue;0 */
+    background-color: rgba(54, 251, 120, 0.468);
+    transform: rotateX(90deg) translateZ(100px);
+}
+.bottom{
+    /* background-color: aqua; */
+    background-color: rgba(166, 255, 0, 0.468);
+    transform: rotateX(90deg) translateZ(-100px);
+}
+.front{
+    /* background-color: aquamarine; */
+    background-color: rgba(48, 190, 250, 0.468);
+    transform: translateZ(100px);
+}
+.back{
+    /* background-color: chartreuse; */
+    background-color:rgba(0, 0, 255, 0.468);
+    transform: translateZ(-100px);
+}
+.cube div::before{
+    position: absolute;
+    content: "";
+    width:100%;
+    height:100%;
+    /* background-image:url("./rev.jpg"); */
+    background-size: 200px 200px;
+    transform: translateX(0px);
+    transition: transform .5s linear;
+    z-index: -1;
+}
+.cube div:hover::before{
+    transform:translateZ(-100px);
+}
